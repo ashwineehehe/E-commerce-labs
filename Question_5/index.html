@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Simple E-commerce with Google Analytics</title>
+
+  <!-- 1. GOOGLE ANALYTICS (GA4) SETUP -->
+  <!-- Replace G-XXXXXXXXXX with your Measurement ID -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+
+    // Basic configuration for your property
+    gtag('config', 'G-XXXXXXXXXX');
+  </script>
+</head>
+
+<body>
+  <h1>My Simple E-commerce Store</h1>
+
+  <!-- 2. SIMPLE PRODUCT LIST -->
+  <h2>Products</h2>
+  <ul>
+    <li>
+      <strong>Smartphone</strong> - Rs. 25000
+      <button onclick="addToCart(1, 'Smartphone', 'Electronics', 25000)">Add to Cart</button>
+      <button onclick="addToWishlist(1, 'Smartphone', 'Electronics', 25000)">Add to Wishlist</button>
+    </li>
+    <li>
+      <strong>Laptop</strong> - Rs. 60000
+      <button onclick="addToCart(2, 'Laptop', 'Electronics', 60000)">Add to Cart</button>
+      <button onclick="addToWishlist(2, 'Laptop', 'Electronics', 60000)">Add to Wishlist</button>
+    </li>
+    <li>
+      <strong>Book</strong> - Rs. 500
+      <button onclick="addToCart(3, 'Book', 'Books', 500)">Add to Cart</button>
+      <button onclick="addToWishlist(3, 'Book', 'Books', 500)">Add to Wishlist</button>
+    </li>
+  </ul>
+
+  <button onclick="checkout()">Checkout</button>
+
+  <script>
+    // Simple in-memory cart to demonstrate checkout
+    const cart = [];
+
+    function addToCart(id, name, category, price) {
+      // Add to local cart
+      cart.push({ id, name, category, price, quantity: 1 });
+
+      // Send GA4 event
+      gtag('event', 'add_to_cart', {
+        currency: 'NPR',
+        value: price,
+        items: [{
+          item_id: String(id),
+          item_name: name,
+          item_category: category,
+          price: price,
+          quantity: 1
+        }]
+      });
+
+      alert(name + " added to cart.");
+    }
+
+    function addToWishlist(id, name, category, price) {
+      // Send GA4 event for wishlist
+      gtag('event', 'add_to_wishlist', {
+        items: [{
+          item_id: String(id),
+          item_name: name,
+          item_category: category,
+          price: price
+        }]
+      });
+
+      alert(name + " added to wishlist.");
+    }
+
+    function checkout() {
+      if (cart.length === 0) {
+        alert("Cart is empty.");
+        return;
+      }
+
+      let total = 0;
+      const items = cart.map(item => {
+        total += item.price * item.quantity;
+        return {
+          item_id: String(item.id),
+          item_name: item.name,
+          item_category: item.category,
+          price: item.price,
+          quantity: item.quantity
+        };
+      });
+
+      // Send GA4 checkout event
+      gtag('event', 'begin_checkout', {
+        currency: 'NPR',
+        value: total,
+        items: items
+      });
+
+      alert("Checkout started. Total: Rs. " + total);
+    }
+  </script>
+</body>
+</html>
+

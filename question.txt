@@ -1,0 +1,9 @@
+1. Write a program to create product category list and add it to the created categories in an ecommerce store. Display items with their categories. You can write program in any of the language as per your comfort. The design is not required. Database is optional, you can also work using array or any other data structure as per your comfort. Though if you opt to use database, you can. 
+
+2. Write a program to implement add to cart and checkout feature of ecommerce shopping store and display the ordered list of items. You can write program in any of the language as per your comfort. The design is not required. Database is optional, you can also work using array or any other data structure as per your comfort. Though if you opt to use database, you can. 
+ 
+3. Write a program to create product list and add to cart feature for the products in an ecommerce store and display cart items. You can write program in any of the language as per your comfort. The design is not required. Database is optional, you can also work using array or any other data structure as per your comfort. Though if you opt to use database, you can.
+
+4. Write a program to create product list and add to wish list feature for the products in ecommerce store and display the wish list items. You can write program in any of the language as per your comfort. The design is not required. Database is optional, you can also work using array or any other data structure as per your comfort. Though if you opt to use database, you can.
+
+5. Setup Google analytics and determine analytics parameters for your program.

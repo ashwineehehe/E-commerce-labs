@@ -1,0 +1,57 @@
+1️⃣ Steps to Set Up Google Analytics (GA4)
+Step 1: Create a GA account & property
+
+Go to Google Analytics (search “Google Analytics”).
+
+Sign in with your Google account.
+
+Click Admin → Create Account (if you don’t already have one).
+
+Then in the same Admin page, under Property, click Create Property.
+
+Property name: Ecommerce Store
+
+Choose your time zone and currency → Continue.
+
+Step 2: Create a Web Data Stream
+
+Under the property, click Data Streams.
+
+Choose Web.
+
+Enter your website URL (for local dev you can just put a placeholder for now) and name.
+
+Click Create stream.
+
+You’ll see a Measurement ID like: G-XXXXXXXXXX.
+
+👉 Copy that ID; we’ll use it in the code.
+
+Step 3: Add GA gtag.js to your HTML
+
+Google shows you a code snippet. It looks like this (I’ll include it in full code below):
+
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-XXXXXXXXXX');
+</script>
+
+
+Replace G-XXXXXXXXXX with your real Measurement ID.
+
+
+IMPORTANT:
+
+Replace G-XXXXXXXXXX (both places) with your real Measurement ID from GA.
+
+Open this file with Live Server or just double-click it to open in a browser.
+
+GA will start receiving:
+
+page_view events automatically
+
+Custom events: add_to_cart, add_to_wishlist, begin_checkout
